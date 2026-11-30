@@ -67,6 +67,8 @@ function renderResult(run, { previous, stale = false }) {
         h("span", { id: "r-count" }, h("span", { class: "key" }, "件数"), `${run.items.length}件`),
         h("span", { id: "r-total" }, h("span", { class: "key" }, "合計"), h("span", { class: "total" }, yen(run.total))),
       ),
+      // 次の一歩は、長い一覧の下ではなく、結果の要約のすぐ下に置く（スマホで見落とさないため）。古い結果のまま確認へは進ませない
+      stale ? null : h("div", { class: "d-narrow", style: "margin-bottom:16px" }, h("a", { class: "d-btn block", id: "to-confirm", href: "confirm.html" }, "送る前の確認へ")),
       run.hasPrev ? null : h("p", { class: "d-sub" }, "先月の請求の記録がないので、すべて新規と表示します。"),
       run.notCollected > 0
         ? h("p", { class: "d-sub" }, `今月の請求の行のうち ${run.notCollected} 行は、別の締め日またはやめた取引先のため、今回は集めていません。`)
@@ -81,8 +83,7 @@ function renderResult(run, { previous, stale = false }) {
         ),
         h("tbody", {}, run.items.map(resultRow)),
       ),
-      // 古い結果のまま確認へ進ませない
-      stale ? null : h("div", { class: "d-row" }, h("a", { class: "d-btn", href: "confirm.html" }, "送る前の確認へ")),
+
     ),
   );
 }
@@ -96,6 +97,8 @@ $("#form").addEventListener("submit", (ev) => {
     commit();
   }
   renderResult(run, { previous: false });
+  // 結果の先頭（作りましたの知らせ・要約・次へのボタン）が見える位置まで動かす。スマホでは入力欄が長く、結果が画面の下に隠れるため
+  $("#result").scrollIntoView({ block: "start" });
 });
 
 if (state.run) renderResult(state.run, { previous: true, stale: isRunStale(state) });

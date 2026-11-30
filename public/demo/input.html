@@ -15,6 +15,9 @@
     <div class="d-narrow">
       <h1>今月の請求を1行記録</h1>
       <p id="done" class="d-status" role="status" hidden></p>
+      <div id="next" class="d-row" style="margin:0 0 24px" hidden>
+        <a class="d-btn block" id="next-link" href="close.html">次へ：締め日の処理</a>
+      </div>
 
       <form id="form" novalidate>
         <div class="d-field">
@@ -39,13 +42,16 @@
           <p class="d-error" id="err-amount"></p>
         </div>
 
-        <fieldset class="d-field d-radios">
-          <legend>消費税</legend>
-          <label><input type="radio" name="tax" value="10" checked> 10%</label>
-          <label><input type="radio" name="tax" value="8"> 8%（軽減税率）</label>
-          <label><input type="radio" name="tax" value="none"> 対象外（立替の実費など）</label>
-          <p class="d-hint">消費税は、お客さまの決まりに合わせて選びます。</p>
-        </fieldset>
+        <details class="d-more" id="tax-more">
+          <summary>消費税を変える（ふだんは 10% のまま）</summary>
+          <fieldset class="d-field d-radios">
+            <legend>消費税</legend>
+            <label><input type="radio" name="tax" value="10" checked> 10%</label>
+            <label><input type="radio" name="tax" value="8"> 8%（軽減税率）</label>
+            <label><input type="radio" name="tax" value="none"> 対象外</label>
+            <p class="d-hint">消費税は、事務所の決まりに合わせて選びます。</p>
+          </fieldset>
+        </details>
 
         <div class="d-field">
           <label for="month">請求する月</label>

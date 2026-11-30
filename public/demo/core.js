@@ -3,7 +3,7 @@
 
 export const OFFICE_NAME = "サンプル事務所";
 export const REGISTRATION_NO = "T0000000000000";
-// 見本の設定。税率は 10%・8%（軽減税率）から行ごとに選ぶ（実際はお客さまの決まりに合わせて設定する）
+// 見本の設定。税率は 10%・8%（軽減税率）から行ごとに選ぶ（実際に作るときは事務所の決まりに合わせて設定する）
 // 見本の「今月」。実際の日付に左右されず、いつ見ても同じ結果にするため固定する
 export const NOW_MONTH = "2026-12";
 
@@ -402,17 +402,18 @@ export function shortName(name) {
 
 /**
  * 先月との差と、その理由。理由は差の向きに合う行から選ぶ
- * （増なら正の行、減なら負の行。合う行が無ければ毎月の金額の変更）
+ * （増なら正の行、減なら負の行。合う行が無ければ「先月と額が違います」）。
+ * 正の行は、内容に「立替」を含むときだけ「立替の実費あり」、ほかは「今月の追加分あり」
  */
 function diffOf(total, prev, lines) {
   if (prev === null) return { kind: "new", reason: "" };
   if (total === prev) return { kind: "same", reason: "" };
   const up = total > prev;
   const entryLines = lines.filter((l) => l.kind === "entry" && (up ? l.amount > 0 : l.amount < 0));
-  let reason = "毎月の金額の変更";
+  let reason = "先月と額が違います";
   if (entryLines.length > 0) {
     if (!up) reason = "今月だけの値引き";
-    else if (entryLines.some((l) => l.tax === "none")) reason = "立替の実費あり";
+    else if (entryLines.some((l) => l.content.includes("立替"))) reason = "立替の実費あり";
     else reason = "今月の追加分あり";
   }
   return { kind: up ? "up" : "down", reason };
@@ -518,7 +519,7 @@ export function recordRun(s, run) {
   s.run = run;
 }
 
-/* ===== CSV（UTF-8・BOM 付き・表計算で開ける） ===== */
+/* ===== CSV（BOM 付き。表計算でそのまま開ける） ===== */
 
 function csvCell(v) {
   let s = String(v ?? "");
@@ -529,7 +530,7 @@ function csvCell(v) {
 }
 
 export function toCsv(rows) {
-  // 先頭の BOM は、表計算が UTF-8 と判断して日本語を化けさせないため
+  // 先頭の BOM は、表計算が文字コードを正しく判断して日本語を化けさせないため
   return "﻿" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
 

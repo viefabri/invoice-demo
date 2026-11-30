@@ -14,13 +14,16 @@
   <main id="main" class="d-main">
     <h1>請求書づくりの見本（動くデモ）</h1>
     <noscript><p class="d-status warn">この見本は JavaScript を使います。有効にしてからもう一度開いてください。</p></noscript>
+    <p class="d-lead">月末の請求書づくりを、入力から送る前の確認まで、実際に動かして試せる見本です。</p>
+    <div class="d-narrow">
+      <a class="d-btn big block" id="start" href="input.html">入力からはじめる</a>
+    </div>
 
-    <section class="d-card" aria-labelledby="about">
+    <section class="d-card" aria-labelledby="about" style="margin-top:24px">
       <h2 id="about" style="margin-top:0">この画面について</h2>
       <ul>
         <li>見本です。事務所・取引先・金額はすべて架空のものです。</li>
         <li>入れた内容は、このブラウザの中だけに残ります。外へは送りません。メールも送りません。</li>
-        <li>税率は 10%・8%（軽減税率）から行ごとに選ぶ見本の設定です。実際は、お客さまの決まりに合わせて設定します。</li>
       </ul>
     </section>
 
@@ -29,7 +32,7 @@
       <p>人がやるのは、入力と、送る前の確認・送信の2か所です。集める・計算する・請求書を作る・先月と比べる・下書きを作るは、仕組みが行います。</p>
       <ol>
         <li><span class="d-tag">人</span> <a href="input.html">入力</a>で、相手に「株式会社見本商事」、内容に「打ち合わせ資料の作成（追加分）」、金額に 15,000 を入れて「記録する」。まとめて入れるときは、<a href="import.html">Excel から取り込み</a>ます。</li>
-        <li><span class="d-tag">仕組み</span> <a href="close.html">締め日の処理</a>は、実際は仕組みが行います。見本では、2026年12月・末日を選び、ボタン「請求書と下書きを作る」で動かします。</li>
+        <li><span class="d-tag">仕組み</span> <a href="close.html">締め日の処理</a>は、ボタンを1つ押すと、あとは仕組みが集めて作ります。人が判断することはありません。見本では、2026年12月・末日を選び、「請求書と下書きを作る」を押します。</li>
         <li><span class="d-tag">人</span> <a href="confirm.html">送る前の確認</a>で、宛先・添付・金額を見て、全部に印を付ける。送信ボタンも人が押します。</li>
       </ol>
       <p class="d-sub" style="margin-top:16px">結果は、7件・合計 356,950 円になります。</p>
@@ -50,8 +53,6 @@
         </div>
       </div>
     </section>
-
-    <p class="d-sub"><a href="../index.html">画面の見本（画像用の2枚）へ</a></p>
   </main>
   <script type="module" src="index.js"></script>
 </body>

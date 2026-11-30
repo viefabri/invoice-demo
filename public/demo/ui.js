@@ -101,9 +101,23 @@ export function renderShell(current) {
       ),
     );
   }
-  // スマホ幅で横に隠れた「今いる画面」の項目が見えるようにする
-  const here = nav.querySelector('[aria-current="page"]');
-  if (here) here.scrollIntoView({ inline: "center", block: "nearest" });
+  showCurrentTab(nav.querySelector("ul"));
+}
+
+/**
+ * スマホ幅で横に隠れた「今いる画面」のタブを、ナビの真ん中へ寄せて見えるようにする。
+ * 画面全体は動かさず、ナビの中だけを動かす。フォント読み込みで幅が変わるので、読み込み後にもう一度寄せる。
+ */
+function showCurrentTab(ul) {
+  const here = ul.querySelector('[aria-current="page"]');
+  if (!here) return;
+  const place = () => {
+    const left = here.getBoundingClientRect().left - ul.getBoundingClientRect().left + ul.scrollLeft;
+    ul.scrollLeft = Math.max(0, left - (ul.clientWidth - here.offsetWidth) / 2);
+  };
+  place();
+  document.fonts?.ready.then(place);
+  window.addEventListener("load", place, { once: true });
 }
 
 /** 成功・注意のメッセージ枠に文を入れて見せる（role=status で読み上げられる） */
@@ -121,7 +135,7 @@ export function staleNotice({ withLink = true } = {}) {
   return h(
     "p",
     { class: "d-status warn", id: "stale-notice", role: "status" },
-    "処理のあとに一覧が変わりました。締め日の処理をやり直します。",
+    "処理のあとに一覧が変わりました。締め日の処理をやり直してください。",
     withLink ? [" ", h("a", { href: "close.html" }, "締め日の処理へ")] : null,
   );
 }

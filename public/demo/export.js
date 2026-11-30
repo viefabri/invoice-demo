@@ -57,7 +57,7 @@ $("#list").replaceChildren(
       "section",
       { class: "d-card" },
       h("h2", { style: "margin-top:0" }, f.title),
-      h("p", { class: "d-sub" }, `${f.file}（UTF-8・表計算で開けます）`),
+      h("p", { class: "d-sub" }, `${f.file}（表計算で開けます）`),
       h(
         "button",
         {

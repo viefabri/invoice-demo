@@ -160,11 +160,11 @@ body {
 /* ===== 画面2: 送る前の確認画面（幅 1280px） ===== */
 
 .page-confirm {
-  width: 1280px;
+  width: 900px;
 }
 
 .page-confirm .header {
-  padding: 16px 48px;
+  padding: 16px 32px;
 }
 
 .page-confirm .office {
@@ -176,7 +176,7 @@ body {
 }
 
 .page-confirm .body {
-  padding: 32px 48px 48px;
+  padding: 32px 32px 48px;
   background: var(--bg);
 }
 
@@ -209,6 +209,8 @@ body {
 
 table.check-table {
   width: 100%;
+  /* 列の幅は colgroup で決める。幅 900px に収めるため、文字は縮めず折り返しで調整する */
+  table-layout: fixed;
   border-collapse: collapse;
   background: var(--surface);
   font-size: 22px;
@@ -232,12 +234,10 @@ table.check-table {
 .check-table td {
   height: 72px;
   padding: 12px 8px;
+  /* 幅 900px に収めるため、折り返す位置は HTML の wbr（区切りの印）に任せ、語の途中では割らない */
+  word-break: keep-all;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
-}
-
-.check-table td.nowrap {
-  white-space: nowrap;
 }
 
 .check-table td.num {
@@ -342,9 +342,4 @@ table.check-table {
 
 .page-index a {
   color: var(--navy);
-}
-
-/* 宛先と添付は長いので、決まった位置で2行に分けて表を幅に収める */
-.check-table .ln {
-  display: block;
 }

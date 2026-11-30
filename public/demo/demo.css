@@ -1,5 +1,5 @@
 /* 動くデモ専用のスタイル。../style.css（色・ヘッダー・差の印）を土台に、デモの画面だけを足す。
-   画像用の画面（入力・確認の見本）の見た目を変えないよう、上書きは .d-body の中に限る */
+   撮影用に別に置いた見本の画面（入力・確認）の見た目を変えないよう、上書きは .d-body の中に限る */
 
 .d-body {
   min-height: 100vh;
@@ -317,6 +317,12 @@
   width: 100%;
 }
 
+/* 次の一歩になる大きなボタン（はじめに）。文字は設計の 22px */
+.d-btn.big {
+  height: 64px;
+  font-size: 22px;
+}
+
 .d-btn.small {
   height: 44px;
   padding: 0 16px;
@@ -342,6 +348,23 @@
   align-items: center;
   gap: 8px 16px;
   margin-top: 16px;
+}
+
+/* 入力画面で消費税をたたむ（1行に書くのは4つだけ。変えるときだけ開く） */
+.d-more {
+  margin: 0 0 16px;
+}
+
+.d-more summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--navy);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.d-more[open] summary {
+  margin-bottom: 4px;
 }
 
 /* ===== 表（スマホ幅では1行を1枚のカードに積む） ===== */

@@ -67,6 +67,7 @@ $("#form").addEventListener("submit", (ev) => {
   const done = $("#done");
   if (errors.length > 0) {
     done.hidden = true;
+    $("#next").hidden = true;
     errors[0][1].focus();
     return;
   }
@@ -85,6 +86,10 @@ $("#form").addEventListener("submit", (ev) => {
     done,
     `記録しました: ${client.name}・${content}・${yen(amount.value)}（税抜・消費税 ${taxLabel(tax)}）`,
   );
+  // 消費税は「ふだんは 10%」。選び直した分が次の行に残らないよう、10% に戻してたたむ
+  document.querySelector('input[name="tax"][value="10"]').checked = true;
+  $("#tax-more").open = false;
+  $("#next").hidden = false;
   contentEl.value = "";
   amountEl.value = "";
   contentEl.focus();

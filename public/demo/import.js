@@ -32,7 +32,7 @@ class FileProblem extends Error {}
 const WARN_TEXT =
   "一覧に同じ内容の行があります（金額か消費税が違います）。直した行なら、取り込んだあとに前の行を今月の請求の一覧で消してください。";
 
-/** CSV の文字コード: まず UTF-8、だめなら Shift_JIS（日本語の Excel が「CSV」で保存する形） */
+/** CSV の文字コード: まず標準の形、だめなら Shift_JIS（日本語の Excel が「CSV」で保存する形） */
 function decodeCsv(bytes) {
   try {
     return new TextDecoder("utf-8", { fatal: true }).decode(bytes);

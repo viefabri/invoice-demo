@@ -43,6 +43,8 @@ function render() {
   const send = h("button", { type: "button", class: "d-btn", id: "send", disabled: true }, `${total}件を送信する`);
   const remain = h("p", { class: "d-sub", id: "remain", style: "margin:0" });
   const result = h("p", { class: "d-status warn", id: "send-result", role: "status", hidden: true });
+  // 送信（の案内）のあとに、仕組みが止まったときの備えへの入口を出す
+  const help = h("p", { id: "send-help", class: "d-sub", hidden: true }, h("a", { href: "help.html" }, "仕組みが止まったときの備えを見る"));
 
   function refresh() {
     const left = total - doneCount();
@@ -61,6 +63,7 @@ function render() {
         run.checked[i.clientId] = ev.target.checked;
         commit();
         result.hidden = true;
+        help.hidden = true;
         refresh();
       },
     });
@@ -92,8 +95,11 @@ function render() {
 
   send.addEventListener("click", () => {
     // 見本なので送らない。外へ出る通信も、メールソフトの起動もしない
-    result.textContent = "見本なので送信しません。実際の仕組みでは、ここで人が送ります。";
+    result.textContent = "見本なので送信しません。実際に作るときは、ここで人が送ります。";
     result.hidden = false;
+    help.hidden = false;
+    // 案内とリンクが画面の外に出ないよう、出した直後に見える位置まで送る
+    help.scrollIntoView({ block: "nearest" });
   });
 
   content.replaceChildren(
@@ -133,6 +139,7 @@ function render() {
       send,
     ),
     result,
+    help,
   );
   refresh();
 }
