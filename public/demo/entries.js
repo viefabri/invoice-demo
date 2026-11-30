@@ -1,4 +1,4 @@
-import { commit, getState, monthLabel, num } from "./core.js";
+import { commit, getState, monthLabel, num, taxLabel } from "./core.js";
 import { $, h, renderShell, showStatus } from "./ui.js";
 
 renderShell("entries");
@@ -73,8 +73,8 @@ function render() {
           h("th", {}, "請求する月"),
           h("th", {}, "相手"),
           h("th", {}, "内容"),
-          h("th", { class: "num" }, "金額（税抜き）"),
-          h("th", {}, "税の扱い"),
+          h("th", { class: "num" }, "金額（税抜）"),
+          h("th", {}, "消費税"),
           h("th", {}, "操作"),
         ),
       ),
@@ -89,8 +89,8 @@ function render() {
             h("td", { "data-label": "請求する月" }, monthLabel(e.month)),
             h("td", { "data-label": "相手" }, nameOf(e.clientId)),
             h("td", { "data-label": "内容" }, e.content),
-            h("td", { "data-label": "金額（税抜き）", class: "amount" }, `${num(e.amount)} 円`),
-            h("td", { "data-label": "税の扱い" }, e.taxable ? "税をかける" : "税をかけない"),
+            h("td", { "data-label": "金額（税抜）", class: "amount" }, `${num(e.amount)} 円`),
+            h("td", { "data-label": "消費税" }, taxLabel(e.tax)),
             actionCell(e, nameOf(e.clientId)),
           ),
         ),

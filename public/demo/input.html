@@ -30,7 +30,7 @@
         </div>
 
         <div class="d-field">
-          <label for="amount">金額（税抜き）</label>
+          <label for="amount">金額（税抜）</label>
           <div class="d-money-row">
             <input class="d-input money" id="amount" type="text" autocomplete="off" placeholder="15,000" aria-describedby="hint-amount err-amount">
             <span class="unit">円</span>
@@ -40,10 +40,11 @@
         </div>
 
         <fieldset class="d-field d-radios">
-          <legend>税の扱い</legend>
-          <label><input type="radio" name="tax" value="yes" checked> 税をかける</label>
-          <label><input type="radio" name="tax" value="no"> 税をかけない（立替の実費など）</label>
-          <p class="d-hint">税の扱いは、お客さまの決まりに合わせて設定します。</p>
+          <legend>消費税</legend>
+          <label><input type="radio" name="tax" value="10" checked> 10%</label>
+          <label><input type="radio" name="tax" value="8"> 8%（軽減税率）</label>
+          <label><input type="radio" name="tax" value="none"> 対象外（立替の実費など）</label>
+          <p class="d-hint">消費税は、お客さまの決まりに合わせて選びます。</p>
         </fieldset>
 
         <div class="d-field">
@@ -57,6 +58,7 @@
       <div class="d-row">
         <a href="clients.html">取引先の変更（値上げ・新規・解約）はこちら</a>
         <a href="entries.html">記録した行を見る</a>
+        <a href="import.html">Excel から取り込む</a>
       </div>
     </div>
   </main>

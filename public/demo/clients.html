@@ -44,12 +44,16 @@
             <p class="d-error" id="err-cc"></p>
           </div>
           <div class="d-field">
-            <label for="monthly">毎月の金額（税抜き・毎月の分がなければ 0）</label>
+            <label for="monthly">毎月の金額（税抜・毎月の分がなければ 0）</label>
             <div class="d-money-row">
               <input class="d-input money" id="monthly" type="text" autocomplete="off" aria-describedby="err-monthly">
               <span class="unit">円</span>
             </div>
             <p class="d-error" id="err-monthly"></p>
+          </div>
+          <div class="d-field">
+            <label for="monthlyTax">消費税</label>
+            <div class="d-select"><select id="monthlyTax"></select></div>
           </div>
           <div class="d-field">
             <label for="monthlyNote">毎月の金額の内容</label>

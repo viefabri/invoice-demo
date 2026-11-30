@@ -5,6 +5,7 @@ import {
   getState,
   monthLabel,
   optionLabel,
+  taxCsvLabel,
   toCsv,
 } from "./core.js";
 import { $, h, renderShell, showStatus } from "./ui.js";
@@ -23,9 +24,9 @@ const FILES = [
     file: "取引先の一覧.csv",
     title: "取引先の一覧",
     rows: () => [
-      ["取引先の名前", "宛名", "送り先のメール", "写しのメール", "毎月の金額（税抜き）", "毎月の内容", "締め日", "端数の決まり", "始めた月", "やめた月"],
+      ["取引先の名前", "宛名", "送り先のメール", "写しのメール", "毎月の金額（税抜）", "消費税", "毎月の内容", "締め日", "端数の決まり", "始めた月", "やめた月"],
       ...state.clients.map((c) => [
-        c.name, c.addressee, c.email, c.cc, c.monthly, c.monthlyNote,
+        c.name, c.addressee, c.email, c.cc, c.monthly, taxCsvLabel(c.monthlyTax), c.monthlyNote,
         optionLabel(CLOSING_OPTIONS, c.closing), optionLabel(ROUNDING_OPTIONS, c.rounding), monthLabel(c.start), c.end ? monthLabel(c.end) : "",
       ]),
     ],
@@ -34,15 +35,15 @@ const FILES = [
     file: "今月の請求の一覧.csv",
     title: "今月の請求の一覧",
     rows: () => [
-      ["書いた日", "請求する月", "相手", "内容", "金額（税抜き）", "税の扱い"],
-      ...state.entries.map((e) => [e.createdAt, monthLabel(e.month), nameOf(e.clientId), e.content, e.amount, e.taxable ? "税をかける" : "税をかけない"]),
+      ["書いた日", "請求する月", "相手", "内容", "金額（税抜）", "消費税"],
+      ...state.entries.map((e) => [e.createdAt, monthLabel(e.month), nameOf(e.clientId), e.content, e.amount, taxCsvLabel(e.tax)]),
     ],
   },
   {
     file: "請求の記録.csv",
     title: "請求の記録",
     rows: () => [
-      ["請求する月", "取引先", "請求額（税込）", "税抜きの小計", "税", "先月との差"],
+      ["請求する月", "取引先", "請求額（税込）", "税抜の小計", "消費税額", "先月との差"],
       ...[...state.history]
         .sort((a, b) => a.month.localeCompare(b.month))
         .map((r) => [monthLabel(r.month), nameOf(r.clientId), r.total, r.subtotal, r.tax, r.diff]),

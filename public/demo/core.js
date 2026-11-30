@@ -3,15 +3,14 @@
 
 export const OFFICE_NAME = "サンプル事務所";
 export const REGISTRATION_NO = "T0000000000000";
-// 見本の設定。税率は 10% 一律（実際はお客さまの決まりに合わせて設定する）
-export const TAX_RATE_PERCENT = 10;
+// 見本の設定。税率は 10%・8%（軽減税率）から行ごとに選ぶ（実際はお客さまの決まりに合わせて設定する）
 // 見本の「今月」。実際の日付に左右されず、いつ見ても同じ結果にするため固定する
 export const NOW_MONTH = "2026-12";
 
 // 保存キーに版を付ける。形を変えたときは版を上げ、古い保存は読まずに初期データへ戻す
-const STORAGE_KEY = "invoice-demo:data:v1";
+const STORAGE_KEY = "invoice-demo:data:v2";
 // 保存の形（clients・entries・history・run の項目）を変えたら必ず上げる。上げ忘れると前の保存が isValidState で黙って捨てられる
-const DATA_VERSION = 1;
+const DATA_VERSION = 2;
 
 export const BILLING_MONTHS = ["2026-12", "2027-01", "2027-02", "2027-03"];
 export const CLIENT_MONTHS = monthRange("2026-06", "2027-12");
@@ -30,6 +29,44 @@ export const ROUNDING_OPTIONS = [
   { value: "round", label: "四捨五入" },
   { value: "ceil", label: "切り上げ" },
 ];
+
+// 消費税の欄の選択肢。value の "10"・"8" は税率（%）、"none" は対象外（消費税のかからない分）
+export const TAX_OPTIONS = [
+  { value: "10", label: "10%" },
+  { value: "8", label: "8%（軽減税率）" },
+  { value: "none", label: "対象外" },
+];
+export const DEFAULT_TAX = "10";
+// 請求書に出す順番。税率ごとの合計はこの順に並べる
+const TAX_RATES = ["10", "8"];
+
+export function taxLabel(value) {
+  const hit = TAX_OPTIONS.find((o) => o.value === value);
+  return hit ? hit.label : String(value);
+}
+
+/** ダウンロードの CSV に書く短い形（10%・8%・対象外）。取り込みでも同じ形を読める */
+export function taxCsvLabel(value) {
+  return value === "none" ? "対象外" : `${value}%`;
+}
+
+/**
+ * 消費税の入力（10%・8%・対象外）を value にそろえる。表計算で起きる書き方の揺れ
+ * （10・0.1・10％・8%軽減・軽減税率 など）を受け付け、それ以外は直し方つきの誤りにする。
+ * 戻り値は { ok: true, value } か { ok: false, error }
+ */
+export function parseTax(raw) {
+  const fail = { ok: false, error: "消費税は「10%」「8%」「対象外」のどれかで入れてください。" };
+  // 全角を半角へ、空白を除く。セルの 10% は数として 0.1 で来ることもある
+  let s = String(raw ?? "").normalize("NFKC").replace(/\s+/g, "");
+  if (s === "") return { ok: true, value: DEFAULT_TAX, defaulted: true };
+  if (s === "対象外") return { ok: true, value: "none" };
+  const light = /軽減/.test(s);
+  s = s.replace(/[()]/g, "").replace(/軽減税率|軽減/, "");
+  if (/^(10%?|0\.1|0\.10)$/.test(s) && !light) return { ok: true, value: "10" };
+  if (/^(8%?|0\.08)$/.test(s) || (light && s === "")) return { ok: true, value: "8" };
+  return fail;
+}
 
 export const DIFF_LABEL = {
   up: "▲ 増",
@@ -109,13 +146,13 @@ export function optionLabel(options, value) {
 /* ===== 入力の読み取り（境界でだけ検証する） ===== */
 
 /**
- * 金額の入力を整数にする。全角数字・カンマ・「円」・各種マイナス記号を受け付ける。
+ * 金額の入力を整数にする。全角数字・カンマ・「円」「¥」・各種マイナス記号を受け付ける。
  * 戻り値は { ok: true, value } か { ok: false, error }（error は直し方つきの文）
  */
 export function parseAmount(raw, { allowNegative = true, allowZero = false } = {}) {
   // 全角の数字や記号を半角へ。スマホの変換候補で全角になりやすいため
   let s = String(raw ?? "").normalize("NFKC");
-  s = s.replace(/[−‐-―ー]/g, "-").replace(/[,\s円]/g, "");
+  s = s.replace(/[−‐-―ー]/g, "-").replace(/[,\s円¥￥]/g, "");
   if (s === "") {
     return { ok: false, error: "金額を入れてください。例: 15,000" };
   }
@@ -163,6 +200,7 @@ function seedData() {
     email,
     cc,
     monthly,
+    monthlyTax: DEFAULT_TAX,
     monthlyNote: "毎月の定額分",
     closing,
     rounding,
@@ -179,8 +217,8 @@ function seedData() {
     mk("c7", "株式会社例示サービス", "総務ご担当者様", "soumu@reiji-service.example.com", "", 40000, "end", "floor", "2026-06"),
   ];
   const entries = [
-    { id: "e1", clientId: "c4", content: "立替の実費", amount: 4950, month: NOW_MONTH, taxable: false, createdAt: today },
-    { id: "e2", clientId: "c5", content: "今月だけの値引き", amount: -10000, month: NOW_MONTH, taxable: true, createdAt: today },
+    { id: "e1", clientId: "c4", content: "立替の実費", amount: 4950, month: NOW_MONTH, tax: "none", createdAt: today },
+    { id: "e2", clientId: "c5", content: "今月だけの値引き", amount: -10000, month: NOW_MONTH, tax: "10", createdAt: today },
   ];
   // 11月の請求の記録（先月との差の比べ先）。サンプル商店は12月から始めるので無い
   const history = [
@@ -199,13 +237,14 @@ function seedData() {
 const isStr = (v) => typeof v === "string";
 const isInt = (v) => Number.isInteger(v);
 const isMonth = (v) => isStr(v) && /^\d{4}-\d{2}$/.test(v);
+const isTax = (v) => TAX_OPTIONS.some((o) => o.value === v);
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
 function isValidClient(c) {
   return (
     isObj(c) &&
     [c.id, c.name, c.addressee, c.email, c.cc, c.monthlyNote].every(isStr) &&
-    isInt(c.monthly) && c.monthly >= 0 &&
+    isInt(c.monthly) && c.monthly >= 0 && isTax(c.monthlyTax) &&
     CLOSING_OPTIONS.some((o) => o.value === c.closing) &&
     ROUNDING_OPTIONS.some((o) => o.value === c.rounding) &&
     isMonth(c.start) && (c.end === "" || isMonth(c.end))
@@ -216,7 +255,7 @@ function isValidEntry(e) {
   return (
     isObj(e) &&
     [e.id, e.clientId, e.content, e.createdAt].every(isStr) &&
-    isInt(e.amount) && isMonth(e.month) && typeof e.taxable === "boolean"
+    isInt(e.amount) && isMonth(e.month) && isTax(e.tax)
   );
 }
 
@@ -233,8 +272,9 @@ function isValidRunItem(i) {
     isObj(i) &&
     [i.clientId, i.name, i.addressee, i.email, i.cc, i.attachment].every(isStr) &&
     Array.isArray(i.lines) &&
-    i.lines.every((l) => isObj(l) && isStr(l.kind) && isStr(l.content) && isInt(l.amount) && typeof l.taxable === "boolean") &&
-    [i.taxableSum, i.nonTaxableSum, i.tax, i.total].every(isInt) &&
+    i.lines.every((l) => isObj(l) && isStr(l.kind) && isStr(l.content) && isInt(l.amount) && isTax(l.tax)) &&
+    Array.isArray(i.groups) && i.groups.every((g) => isObj(g) && TAX_RATES.includes(g.rate) && isInt(g.base) && isInt(g.tax)) &&
+    [i.exemptSum, i.subtotal, i.tax, i.total].every(isInt) &&
     (i.prev === null || isInt(i.prev)) &&
     isObj(i.diff) && Object.hasOwn(DIFF_LABEL, i.diff.kind) && isStr(i.diff.reason) &&
     isObj(i.draft) && [i.draft.to, i.draft.cc, i.draft.subject, i.draft.body].every(isStr)
@@ -318,17 +358,36 @@ export function nextId(prefix) {
 /* ===== 計算 ===== */
 
 /**
- * 消費税額。税抜き合計 × 税率 を、取引先ごとの決まりで円にする。
+ * 消費税額。税抜の合計 × 税率 を、取引先ごとの決まりで円にする。
+ * 呼び出し側は税率ごとに税抜の額を合計してから、税率ごとに1回だけ呼ぶ（行ごとに丸めて足さない）。
  * 端数処理は絶対値に対して行い、符号は戻す（値引きで合計が負でも同じ決まりで丸める）。
  * 整数だけで計算する（税率を掛けた値を 100 で割る）。
  */
-export function taxOf(taxableSum, rounding) {
-  const n = Math.abs(taxableSum) * TAX_RATE_PERCENT;
+export function taxOf(base, rounding, ratePercent = 10) {
+  const n = Math.abs(base) * ratePercent;
   let q;
   if (rounding === "ceil") q = Math.floor((n + 99) / 100);
   else if (rounding === "round") q = Math.floor((n + 50) / 100);
   else q = Math.floor(n / 100);
-  return taxableSum < 0 ? -q : q;
+  return base < 0 ? -q : q;
+}
+
+/**
+ * 1通の請求書の消費税を計算する。税率ごとに税抜の額を合計し、税率ごとに1回だけ端数処理する。
+ * 戻り値: groups（使った税率の分だけ。10%→8% の順）・exemptSum（対象外の合計）・subtotal・tax・total
+ */
+export function computeTax(lines, rounding) {
+  const groups = [];
+  for (const rate of TAX_RATES) {
+    const own = lines.filter((l) => l.tax === rate);
+    if (own.length === 0) continue;
+    const base = own.reduce((a, l) => a + l.amount, 0);
+    groups.push({ rate, base, tax: taxOf(base, rounding, Number(rate)) });
+  }
+  const exemptSum = lines.filter((l) => l.tax === "none").reduce((a, l) => a + l.amount, 0);
+  const subtotal = groups.reduce((a, g) => a + g.base, 0) + exemptSum;
+  const tax = groups.reduce((a, g) => a + g.tax, 0);
+  return { groups, exemptSum, subtotal, tax, total: subtotal + tax };
 }
 
 /** 取引先がその月に請求の対象か。やめた月を過ぎた先は集めない */
@@ -353,7 +412,7 @@ function diffOf(total, prev, lines) {
   let reason = "毎月の金額の変更";
   if (entryLines.length > 0) {
     if (!up) reason = "今月だけの値引き";
-    else if (entryLines.some((l) => !l.taxable)) reason = "立替の実費あり";
+    else if (entryLines.some((l) => l.tax === "none")) reason = "立替の実費あり";
     else reason = "今月の追加分あり";
   }
   return { kind: up ? "up" : "down", reason };
@@ -391,18 +450,15 @@ export function buildRun(s, month, closing) {
     if (c.closing !== closing || !isActive(c, month)) continue;
     const lines = [];
     if (c.monthly > 0) {
-      lines.push({ kind: "monthly", content: c.monthlyNote || "毎月の定額分", amount: c.monthly, taxable: true });
+      lines.push({ kind: "monthly", content: c.monthlyNote || "毎月の定額分", amount: c.monthly, tax: c.monthlyTax });
     }
     for (const e of s.entries) {
       if (e.clientId === c.id && e.month === month) {
-        lines.push({ kind: "entry", content: e.content, amount: e.amount, taxable: e.taxable });
+        lines.push({ kind: "entry", content: e.content, amount: e.amount, tax: e.tax });
       }
     }
     if (lines.length === 0) continue;
-    const taxableSum = lines.filter((l) => l.taxable).reduce((a, l) => a + l.amount, 0);
-    const nonTaxableSum = lines.filter((l) => !l.taxable).reduce((a, l) => a + l.amount, 0);
-    const tax = taxOf(taxableSum, c.rounding);
-    const total = taxableSum + nonTaxableSum + tax;
+    const calc = computeTax(lines, c.rounding);
     const rec = s.history.find((h) => h.month === prev && h.clientId === c.id);
     const item = {
       clientId: c.id,
@@ -412,13 +468,10 @@ export function buildRun(s, month, closing) {
       cc: c.cc,
       attachment: `請求書_${month.replace("-", "")}_${shortName(c.name)}.pdf`,
       lines,
-      taxableSum,
-      nonTaxableSum,
-      tax,
-      total,
+      ...calc,
       prev: rec ? rec.total : null,
     };
-    item.diff = diffOf(total, item.prev, lines);
+    item.diff = diffOf(item.total, item.prev, lines);
     item.draft = makeDraft(item, month);
     items.push(item);
   }
@@ -456,7 +509,7 @@ export function recordRun(s, run) {
     s.history.push({
       month: run.month,
       clientId: i.clientId,
-      subtotal: i.taxableSum + i.nonTaxableSum,
+      subtotal: i.subtotal,
       tax: i.tax,
       total: i.total,
       diff: DIFF_LABEL[i.diff.kind],

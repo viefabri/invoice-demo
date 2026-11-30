@@ -1,7 +1,9 @@
 import {
   CLIENT_MONTHS,
   CLOSING_OPTIONS,
+  DEFAULT_TAX,
   ROUNDING_OPTIONS,
+  TAX_OPTIONS,
   commit,
   getState,
   isEmail,
@@ -10,6 +12,7 @@ import {
   num,
   optionLabel,
   parseAmount,
+  taxLabel,
 } from "./core.js";
 import { $, fillSelect, h, renderShell, showStatus } from "./ui.js";
 
@@ -19,8 +22,9 @@ const state = getState();
 let editingId = null;
 
 const FIELDS = ["name", "addressee", "email", "cc", "monthly", "monthlyNote"];
-const el = Object.fromEntries([...FIELDS, "closing", "rounding", "start", "end"].map((k) => [k, $(`#${k}`)]));
+const el = Object.fromEntries([...FIELDS, "monthlyTax", "closing", "rounding", "start", "end"].map((k) => [k, $(`#${k}`)]));
 
+fillSelect(el.monthlyTax, TAX_OPTIONS, DEFAULT_TAX);
 fillSelect(el.closing, CLOSING_OPTIONS, "end");
 fillSelect(el.rounding, ROUNDING_OPTIONS, "floor");
 fillSelect(el.start, CLIENT_MONTHS.map((m) => ({ value: m, label: monthLabel(m) })), "2026-12");
@@ -57,7 +61,7 @@ function renderList() {
             h("td", { "data-label": "取引先" }, c.name),
             h("td", { "data-label": "宛名" }, c.addressee),
             h("td", { "data-label": "送り先（写し）" }, h("div", {}, c.email, c.cc ? h("span", { class: "reason" }, `写し: ${c.cc}`) : null)),
-            h("td", { "data-label": "毎月の金額", class: "amount" }, h("div", {}, c.monthly > 0 ? `${num(c.monthly)} 円` : "なし", c.monthly > 0 ? h("span", { class: "reason" }, c.monthlyNote) : null)),
+            h("td", { "data-label": "毎月の金額", class: "amount" }, h("div", {}, c.monthly > 0 ? `${num(c.monthly)} 円` : "なし", c.monthly > 0 ? h("span", { class: "reason" }, `${c.monthlyNote}（消費税 ${taxLabel(c.monthlyTax)}）`) : null)),
             h("td", { "data-label": "締め日" }, optionLabel(CLOSING_OPTIONS, c.closing)),
             h("td", { "data-label": "端数の決まり" }, optionLabel(ROUNDING_OPTIONS, c.rounding)),
             h("td", { "data-label": "期間" }, periodText(c)),
@@ -86,7 +90,7 @@ function clearErrors() {
 function startEdit(c) {
   editingId = c.id;
   for (const k of FIELDS) el[k].value = k === "monthly" ? String(c.monthly) : c[k];
-  for (const k of ["closing", "rounding", "start", "end"]) el[k].value = c[k];
+  for (const k of ["monthlyTax", "closing", "rounding", "start", "end"]) el[k].value = c[k];
   $("#form-title").textContent = "取引先を直す";
   $("#submit").textContent = "直した内容を保存する";
   $("#cancel").hidden = false;
@@ -99,6 +103,7 @@ function startEdit(c) {
 function resetForm() {
   editingId = null;
   for (const k of FIELDS) el[k].value = "";
+  el.monthlyTax.value = DEFAULT_TAX;
   el.closing.value = "end";
   el.rounding.value = "floor";
   el.start.value = "2026-12";
@@ -136,6 +141,7 @@ function validate() {
       cc,
       monthly: monthly.ok ? monthly.value : 0,
       monthlyNote,
+      monthlyTax: el.monthlyTax.value,
       closing: el.closing.value,
       rounding: el.rounding.value,
       start: el.start.value,

@@ -1,7 +1,6 @@
 import {
   OFFICE_NAME,
   REGISTRATION_NO,
-  TAX_RATE_PERCENT,
   closingDate,
   dateLabel,
   getState,
@@ -27,15 +26,19 @@ if (index < 0) {
   const item = run.items[index];
   const yen = (n) => `${num(n)} 円`;
   const number = `${run.month.replace("-", "")}-${String(index + 1).padStart(2, "0")}`;
-  const pct = `${TAX_RATE_PERCENT}%`;
   document.title = `請求書 ${number}（見本）｜請求書づくりの見本（架空のデータ）`;
 
-  // 税の対象の分と対象外の分（立替の実費など）を分けて見せる。小計に混ぜない
+  // 税率ごとに税抜の額と消費税を並べる（使った税率の分だけ）。対象外は消費税のかからない分
   const totalRows = [
-    [`${pct}対象（税抜き）`, yen(item.taxableSum)],
-    item.nonTaxableSum !== 0 ? ["税の対象外の小計", yen(item.nonTaxableSum)] : null,
-    [`消費税（${pct}）`, yen(item.tax)],
+    ...item.groups.flatMap((g) => [
+      [`${g.rate}%対象（税抜）`, yen(g.base)],
+      [`消費税（${g.rate}%）`, yen(g.tax)],
+    ]),
+    item.lines.some((l) => l.tax === "none") ? ["対象外", yen(item.exemptSum)] : null,
   ].filter(Boolean);
+  // 軽減税率の行には ※ を付け、表の下で説明する
+  const rateMark = (tax) => (tax === "none" ? "対象外" : tax === "8" ? "8%※" : "10%");
+  const hasReduced = item.groups.some((g) => g.rate === "8");
 
   content.replaceChildren(
     // replaceChildren に null を渡すと「null」という文字になるため、空の配列を広げる
@@ -64,12 +67,12 @@ if (index < 0) {
         h(
           "table",
           {},
-          h("thead", {}, h("tr", {}, h("th", {}, "内容"), h("th", { class: "num" }, "金額（税抜き）"), h("th", {}, "税"))),
+          h("thead", {}, h("tr", {}, h("th", {}, "内容"), h("th", { class: "num" }, "金額（税抜）"), h("th", {}, "消費税"))),
           h(
             "tbody",
             {},
             item.lines.map((l) =>
-              h("tr", {}, h("td", {}, l.content), h("td", { class: "amount" }, yen(l.amount)), h("td", {}, l.taxable ? pct : "対象外")),
+              h("tr", {}, h("td", {}, l.content), h("td", { class: "amount" }, yen(l.amount)), h("td", {}, rateMark(l.tax))),
             ),
           ),
         ),
@@ -83,6 +86,7 @@ if (index < 0) {
             h("tr", { class: "grand" }, h("td", {}, "ご請求額（税込）"), h("td", { class: "amount", id: "invoice-total" }, yen(item.total))),
           ),
         ),
+        hasReduced ? h("p", { class: "d-sub" }, "※は軽減税率（8%）の対象です。") : null,
       ),
     ),
     h(

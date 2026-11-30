@@ -8,6 +8,7 @@ import {
   nextId,
   parseAmount,
   todayStr,
+  taxLabel,
   yen,
 } from "./core.js";
 import { $, fillSelect, renderShell, showStatus } from "./ui.js";
@@ -69,20 +70,20 @@ $("#form").addEventListener("submit", (ev) => {
     errors[0][1].focus();
     return;
   }
-  const taxable = document.querySelector('input[name="tax"]:checked').value === "yes";
+  const tax = document.querySelector('input[name="tax"]:checked').value;
   state.entries.push({
     id: nextId("e"),
     clientId: client.id,
     content,
     amount: amount.value,
     month: monthSel.value,
-    taxable,
+    tax,
     createdAt: todayStr(),
   });
   commit();
   showStatus(
     done,
-    `記録しました: ${client.name}・${content}・${yen(amount.value)}（税抜き・${taxable ? "税をかける" : "税をかけない"}）`,
+    `記録しました: ${client.name}・${content}・${yen(amount.value)}（税抜・消費税 ${taxLabel(tax)}）`,
   );
   contentEl.value = "";
   amountEl.value = "";

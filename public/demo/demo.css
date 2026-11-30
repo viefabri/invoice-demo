@@ -240,6 +240,12 @@
   border-color: var(--up);
 }
 
+/* ファイルを選ぶ欄: 高さを固定せず、ボタンの文字が切れないようにする */
+.d-file {
+  height: auto;
+  padding: 12px 16px;
+}
+
 .d-money-row {
   display: flex;
   align-items: center;
@@ -369,10 +375,60 @@
   overflow-wrap: break-word;
 }
 
+/* 表の中のボタンの文字は折り返さない（欄が詰まっても「直す」が縦に割れない） */
+.d-table .d-btn {
+  white-space: nowrap;
+}
+
 .d-table .btns {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* 取り込みの確認表: 判定は文字と記号で示し、誤りの行は地の色でも分かるようにする */
+.d-ok,
+.d-dup,
+.d-warn,
+.d-ng {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.d-ok {
+  color: var(--new);
+}
+
+.d-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.d-table tr.row-warn td {
+  background: var(--navy-tint);
+}
+
+.d-dup {
+  color: var(--text-sub);
+}
+
+.d-ng,
+.d-ng-text,
+.d-warn,
+.d-warn-text {
+  color: var(--up);
+}
+
+.d-line {
+  display: block;
+  font-size: 15px;
+}
+
+.d-table tr.row-ng td {
+  background: var(--up-bg);
 }
 
 .d-summary {

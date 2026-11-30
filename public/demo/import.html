@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel から取り込む｜請求書づくりの見本（架空のデータ）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main id="main" class="d-main">
+    <h1>Excel から取り込む</h1>
+    <p class="d-lead">今月の請求の一覧に、Excel（.xlsx）か CSV の行をまとめて入れます。入れる前に、中身と誤りをここで確かめます。</p>
+
+    <section class="d-card d-narrow" aria-labelledby="pick-title">
+      <h2 id="pick-title" style="margin-top:0">ファイルを選ぶ</h2>
+      <div class="d-field">
+        <label for="import-file">取り込むファイル（.xlsx または .csv）</label>
+        <input class="d-input d-file" id="import-file" type="file" accept=".xlsx,.csv">
+      </div>
+      <p class="d-hint">ファイルの中身は、このブラウザの中だけで読みます。外へは送りません。1MB・500行までです。</p>
+      <p class="d-hint">列は「今月の請求の一覧」のダウンロードと同じです。新しい行を足すときに使えます。ダウンロードした一覧の行をそのまま取り込むと、すでにある行は取り込みません。直した行は新しい行として足されます。前の行は一覧で消してください。</p>
+      <div class="d-row">
+        <a class="d-btn small ghost" href="template.xlsx" download="今月の請求の一覧_ひな形.xlsx">ひな形（.xlsx）をダウンロード</a>
+        <a href="export.html">今月の請求の一覧をダウンロード</a>
+      </div>
+    </section>
+
+    <p id="file-error" class="d-status warn" role="alert" hidden></p>
+    <p id="done" class="d-status" role="status" hidden></p>
+    <div id="preview" aria-live="polite"></div>
+  </main>
+  <script type="module" src="import.js"></script>
+</body>
+</html>
