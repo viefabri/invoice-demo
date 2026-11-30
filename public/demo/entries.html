@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今月の請求の一覧｜請求書づくりの見本（架空のデータ）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main id="main" class="d-main">
+    <h1>今月の請求の一覧</h1>
+    <p class="d-lead">その月だけの請求の行です。締め日の処理で、毎月の金額といっしょに集めます。</p>
+    <p id="count" class="d-sub"></p>
+    <p id="done" class="d-status" role="status" hidden></p>
+    <div id="list"></div>
+    <div class="d-row">
+      <a class="d-btn" href="input.html">1行記録する</a>
+    </div>
+  </main>
+  <script type="module" src="entries.js"></script>
+</body>
+</html>

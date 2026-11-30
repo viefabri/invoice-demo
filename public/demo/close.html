@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>締め日の処理｜請求書づくりの見本（架空のデータ）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main id="main" class="d-main">
+    <h1>締め日の処理</h1>
+    <p class="d-lead"><span class="d-tag" style="margin-left:0">仕組み</span> 取引先の一覧の毎月の金額と、今月の請求の一覧の行を集めて、税と端数を計算し、請求書・先月との差・メールの下書きを作ります。</p>
+    <p class="d-lead">この処理は、実際は仕組みが行います。人がやるのは、入力と、送る前の確認・送信です。見本では、ボタンで動かして試します。</p>
+
+    <form id="form" class="d-card d-narrow">
+      <div class="d-field">
+        <label for="month">月</label>
+        <div class="d-select"><select id="month"></select></div>
+      </div>
+      <div class="d-field">
+        <label for="closing">締め日</label>
+        <div class="d-select"><select id="closing"></select></div>
+        <p class="d-hint">この締め日の取引先だけを集めます。</p>
+      </div>
+      <button type="submit" class="d-btn block">請求書と下書きを作る</button>
+    </form>
+
+    <div id="result" aria-live="polite"></div>
+  </main>
+  <script type="module" src="close.js"></script>
+</body>
+</html>

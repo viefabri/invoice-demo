@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>送る前の確認｜請求書づくりの見本（架空のデータ）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main id="main" class="d-main">
+    <h1>送る前の確認</h1>
+    <div id="content"></div>
+
+    <dialog id="draft-dialog" class="d-dialog" aria-labelledby="draft-title">
+      <h2 id="draft-title" style="margin-top:0">メールの下書き</h2>
+      <dl id="draft-meta"></dl>
+      <pre id="draft-body" class="d-pre"></pre>
+      <button type="button" class="d-btn" id="draft-close">閉じる</button>
+    </dialog>
+  </main>
+  <script type="module" src="confirm.js"></script>
+</body>
+</html>

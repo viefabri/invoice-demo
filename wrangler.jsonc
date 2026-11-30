@@ -1,0 +1,11 @@
+{
+  // 静的ファイルだけを配信する構成（Worker のコードは置かない）
+  "name": "invoice-demo",
+  // 今日の日付にしない。手元の wrangler が扱える日付まで下げてある
+  "compatibility_date": "2026-08-20",
+  "assets": {
+    "directory": "./public",
+    // 存在しない URL では public/404.html を返す
+    "not_found_handling": "404-page"
+  }
+}

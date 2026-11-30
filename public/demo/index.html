@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>はじめに｜請求書づくりの見本（架空のデータ）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main id="main" class="d-main">
+    <h1>請求書づくりの見本（動くデモ）</h1>
+    <noscript><p class="d-status warn">この見本は JavaScript を使います。有効にしてからもう一度開いてください。</p></noscript>
+
+    <section class="d-card" aria-labelledby="about">
+      <h2 id="about" style="margin-top:0">この画面について</h2>
+      <ul>
+        <li>見本です。事務所・取引先・金額はすべて架空のものです。</li>
+        <li>入れた内容は、このブラウザの中だけに残ります。外へは送りません。メールも送りません。</li>
+        <li>税は 10% 一律の見本の設定です。実際は、お客さまの決まりに合わせて設定します。</li>
+      </ul>
+    </section>
+
+    <section class="d-card" aria-labelledby="steps">
+      <h2 id="steps" style="margin-top:0">3歩で試す</h2>
+      <p>人がやるのは、入力と、送る前の確認・送信の2か所です。集める・計算する・請求書を作る・先月と比べる・下書きを作るは、仕組みが行います。</p>
+      <ol>
+        <li><span class="d-tag">人</span> <a href="input.html">入力</a>で、相手に「株式会社見本商事」、内容に「打ち合わせ資料の作成（追加分）」、金額に 15,000 を入れて「記録する」。</li>
+        <li><span class="d-tag">仕組み</span> <a href="close.html">締め日の処理</a>は、実際は仕組みが行います。見本では、2026年12月・末日を選び、ボタン「請求書と下書きを作る」で動かします。</li>
+        <li><span class="d-tag">人</span> <a href="confirm.html">送る前の確認</a>で、宛先・添付・金額を見て、全部に印を付ける。送信ボタンも人が押します。</li>
+      </ol>
+      <p class="d-sub" style="margin-top:16px">結果は、7件・合計 356,950 円になります。</p>
+    </section>
+
+    <section class="d-card" aria-labelledby="reset-title">
+      <h2 id="reset-title" style="margin-top:0">最初の状態に戻す</h2>
+      <p>入れた内容を消して、架空の初期データに戻します。</p>
+      <p id="reset-done" class="d-status" role="status" hidden></p>
+      <div class="d-row" style="margin-top:0">
+        <button type="button" class="d-btn ghost" id="reset-open">最初の状態に戻す</button>
+      </div>
+      <div id="reset-confirm" hidden>
+        <p class="d-error" style="margin-top:16px">入れた内容は消えます。戻しますか。</p>
+        <div class="d-row" style="margin-top:0">
+          <button type="button" class="d-btn" id="reset-yes">戻す</button>
+          <button type="button" class="d-btn ghost" id="reset-no">やめる</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="d-sub"><a href="../index.html">画面の見本（画像用の2枚）へ</a></p>
+  </main>
+  <script type="module" src="index.js"></script>
+</body>
+</html>

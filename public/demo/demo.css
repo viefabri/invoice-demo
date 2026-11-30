@@ -1,0 +1,630 @@
+/* 動くデモ専用のスタイル。../style.css（色・ヘッダー・差の印）を土台に、デモの画面だけを足す。
+   画像用の画面（入力・確認の見本）の見た目を変えないよう、上書きは .d-body の中に限る */
+
+.d-body {
+  min-height: 100vh;
+  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* display を指定した部品（ボタンなど）でも hidden 属性で確実に隠す */
+.d-body [hidden] {
+  display: none;
+}
+
+.d-skip {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.d-skip:focus {
+  top: 8px;
+}
+
+.d-body :focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* ===== 枠（ヘッダー・ナビ・本文） ===== */
+
+.d-header {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 16px;
+}
+
+.d-header .office {
+  font-size: 17px;
+}
+
+.d-header .sample-note {
+  font-size: 12px;
+}
+
+.d-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.d-nav ul {
+  display: flex;
+  margin: 0 auto;
+  padding: 0 8px;
+  max-width: 1280px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.d-nav a {
+  display: block;
+  padding: 12px 12px;
+  border-bottom: 3px solid transparent;
+  color: var(--navy);
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.d-nav a:hover {
+  background: var(--navy-tint);
+}
+
+/* 持ち場の札。人と仕組みで色を分けない（色分けは記事の図の側で行う） */
+.d-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.d-nav a[aria-current="page"] {
+  border-bottom-color: var(--navy);
+  background: var(--navy-tint);
+  font-weight: 700;
+}
+
+.d-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.d-main h1 {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.d-main h2 {
+  margin: 24px 0 8px;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.d-main p {
+  margin: 0 0 12px;
+}
+
+.d-main a {
+  color: var(--navy);
+}
+
+.d-lead {
+  color: var(--text-sub);
+}
+
+.d-narrow {
+  max-width: 480px;
+}
+
+.d-card {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.d-card > :last-child {
+  margin-bottom: 0;
+}
+
+.d-card ul,
+.d-card ol {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.d-card li {
+  margin-bottom: 8px;
+}
+
+.d-sub {
+  color: var(--text-sub);
+  font-size: 15px;
+}
+
+/* ===== メッセージ ===== */
+
+.d-status {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: var(--new-bg);
+  border-left: 4px solid var(--new);
+  color: var(--new);
+  font-weight: 700;
+}
+
+.d-status.warn {
+  background: var(--up-bg);
+  border-left-color: var(--up);
+  color: var(--up);
+}
+
+.d-status[hidden] {
+  display: none;
+}
+
+/* ===== フォーム ===== */
+
+.d-field {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.d-field > label,
+.d-field > legend {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--text-sub);
+  font-size: 15px;
+}
+
+.d-input,
+.d-select select {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+}
+
+.d-input.money {
+  text-align: right;
+}
+
+.d-select {
+  position: relative;
+}
+
+.d-select select {
+  padding-right: 40px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.d-select::after {
+  content: "▾";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-sub);
+  pointer-events: none;
+}
+
+.d-input[aria-invalid="true"],
+.d-select select[aria-invalid="true"] {
+  border-color: var(--up);
+}
+
+.d-money-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.d-money-row .unit {
+  color: var(--text-sub);
+}
+
+.d-error {
+  margin: 8px 0 0;
+  color: var(--up);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.d-error:empty {
+  display: none;
+}
+
+.d-hint {
+  margin: 8px 0 0;
+  color: var(--text-sub);
+  font-size: 15px;
+}
+
+.d-radios label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.d-radios input,
+.d-check {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+/* ===== ボタン・リンク ===== */
+
+.d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 24px;
+  background: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  color: var(--on-navy);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.d-main a.d-btn {
+  color: var(--on-navy);
+}
+
+.d-btn.block {
+  width: 100%;
+}
+
+.d-btn.small {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.d-btn.ghost,
+.d-main a.d-btn.ghost {
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.d-btn:disabled {
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--text-sub);
+  cursor: not-allowed;
+}
+
+.d-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+
+/* ===== 表（スマホ幅では1行を1枚のカードに積む） ===== */
+
+.d-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.d-table th {
+  padding: 12px 8px;
+  background: var(--navy-tint);
+  border-bottom: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.d-table th.num {
+  text-align: right;
+}
+
+.d-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.d-table .btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.d-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0 0 16px;
+}
+
+.d-summary .key {
+  margin-right: 8px;
+  color: var(--text-sub);
+  font-size: 15px;
+}
+
+.d-summary .total {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.d-body .badge {
+  padding: 4px 12px;
+  font-size: 15px;
+}
+
+.d-body .reason {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.d-table .amount {
+  white-space: nowrap;
+}
+
+@media (max-width: 719px) {
+  .d-table thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .d-table,
+  .d-table tbody,
+  .d-table tr,
+  .d-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .d-table tr {
+    padding: 8px 12px;
+    border-bottom: 8px solid var(--bg);
+  }
+
+  .d-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 4px 0;
+    border: 0;
+    text-align: right;
+    /* カードでは横幅が足りないので、長い宛先などはどこでも折り返す */
+    overflow-wrap: anywhere;
+  }
+
+  .d-table td::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--text-sub);
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .d-table td.act {
+    justify-content: flex-end;
+  }
+}
+
+/* ===== 請求書（1通） ===== */
+
+.d-sheet {
+  max-width: 720px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.d-band {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--navy);
+  color: var(--on-navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.d-sheet-body {
+  padding: 24px 16px;
+}
+
+.d-sheet h1 {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.d-sheet-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.d-sheet-head p {
+  margin: 0;
+}
+
+.d-sheet .to {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.d-sheet table {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+}
+
+.d-sheet th,
+.d-sheet td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.d-sheet th {
+  background: var(--navy-tint);
+  color: var(--navy);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.d-sheet td.amount,
+.d-sheet th.num {
+  text-align: right;
+}
+
+.d-sheet .totals {
+  margin-left: auto;
+  max-width: 360px;
+}
+
+.d-sheet .totals td:first-child {
+  color: var(--text-sub);
+}
+
+.d-sheet .totals tr.grand td {
+  font-size: 22px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--navy);
+}
+
+/* ===== メール下書きの窓 ===== */
+
+.d-dialog {
+  width: calc(100% - 32px);
+  max-width: 560px;
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.d-dialog::backdrop {
+  background: rgba(30, 37, 48, 0.5);
+}
+
+.d-dialog dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0 0 16px;
+}
+
+.d-dialog dt {
+  color: var(--text-sub);
+  font-size: 15px;
+}
+
+.d-dialog dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.d-pre {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+/* ===== 広い画面 ===== */
+
+@media (min-width: 720px) {
+  .d-header {
+    padding: 16px 32px;
+  }
+
+  .d-header .sample-note {
+    font-size: 15px;
+  }
+
+  /* 広い画面では、取引先と差の印を折り返さない（スマホのカードでは折り返す） */
+  .d-table td.nw,
+  .d-table td.nw .reason {
+    white-space: nowrap;
+  }
+
+  /* ナビの文字の左端を本文の左端（余白 32px）にそろえる */
+  .d-nav ul {
+    padding: 0 20px;
+  }
+
+  .d-main {
+    padding: 32px 32px 48px;
+  }
+
+  .d-card {
+    padding: 24px;
+  }
+
+  .d-sheet-body {
+    padding: 32px 48px;
+  }
+}
+
+/* 印刷（請求書を PDF にするとき）。操作の部品を消し、見本の帯は残す */
+@media print {
+  .d-nav,
+  .d-header,
+  .d-skip,
+  .d-noprint {
+    display: none;
+  }
+
+  .d-body {
+    background: #ffffff;
+  }
+
+  .d-main {
+    padding: 0;
+  }
+}

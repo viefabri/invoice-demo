@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入力｜請求書づくりの見本（架空のデータ）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main id="main" class="d-main">
+    <div class="d-narrow">
+      <h1>今月の請求を1行記録</h1>
+      <p id="done" class="d-status" role="status" hidden></p>
+
+      <form id="form" novalidate>
+        <div class="d-field">
+          <label for="client">相手</label>
+          <div class="d-select"><select id="client" aria-describedby="err-client"></select></div>
+          <p class="d-error" id="err-client"></p>
+        </div>
+
+        <div class="d-field">
+          <label for="content">内容</label>
+          <input class="d-input" id="content" type="text" maxlength="40" autocomplete="off" placeholder="例: 打ち合わせ資料の作成（追加分）" aria-describedby="err-content">
+          <p class="d-error" id="err-content"></p>
+        </div>
+
+        <div class="d-field">
+          <label for="amount">金額（税抜き）</label>
+          <div class="d-money-row">
+            <input class="d-input money" id="amount" type="text" autocomplete="off" placeholder="15,000" aria-describedby="hint-amount err-amount">
+            <span class="unit">円</span>
+          </div>
+          <p class="d-hint" id="hint-amount">値引きは -10,000 のように入れます。</p>
+          <p class="d-error" id="err-amount"></p>
+        </div>
+
+        <fieldset class="d-field d-radios">
+          <legend>税の扱い</legend>
+          <label><input type="radio" name="tax" value="yes" checked> 税をかける</label>
+          <label><input type="radio" name="tax" value="no"> 税をかけない（立替の実費など）</label>
+          <p class="d-hint">税の扱いは、お客さまの決まりに合わせて設定します。</p>
+        </fieldset>
+
+        <div class="d-field">
+          <label for="month">請求する月</label>
+          <div class="d-select"><select id="month"></select></div>
+        </div>
+
+        <button type="submit" class="d-btn block" style="margin-top:32px">記録する</button>
+      </form>
+
+      <div class="d-row">
+        <a href="clients.html">取引先の変更（値上げ・新規・解約）はこちら</a>
+        <a href="entries.html">記録した行を見る</a>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="input.js"></script>
+</body>
+</html>
