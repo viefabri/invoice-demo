@@ -1,0 +1,350 @@
+/* 請求書づくりの画面の見本（架空のデータ）の共通スタイル。値は設計の決まりごと（色・文字・余白）だけを使う */
+
+:root {
+  --navy: #1f3a5f;
+  --on-navy: #ffffff;
+  --navy-tint: #e8eef5;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1e2530;
+  --text-sub: #55606f;
+  --line: #d3d9e1;
+  --line-strong: #8c96a3;
+  --up: #9a4a0b;
+  --up-bg: #fbeee2;
+  --down: #1f5a8a;
+  --down-bg: #e6f0f8;
+  --new: #2d6a3a;
+  --new-bg: #e7f3ea;
+  --same: #55606f;
+  --same-bg: #eef0f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 画面の外側は白にして、角丸と影が記事の上でも見えるようにする */
+  background: var(--surface);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.header .office {
+  font-weight: 700;
+}
+
+.header .sample-note {
+  font-weight: 400;
+}
+
+.amount {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ===== 画面1: スマホの入力画面（幅 390px） ===== */
+
+.page-input {
+  width: 390px;
+  padding-bottom: 16px;
+}
+
+.page-input .screen {
+  background: var(--bg);
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(30, 37, 48, 0.08);
+  overflow: hidden;
+}
+
+.page-input .header {
+  padding: 16px 20px;
+}
+
+.page-input .office {
+  font-size: 17px;
+}
+
+.page-input .sample-note {
+  font-size: 12px;
+}
+
+.page-input .body {
+  padding: 24px 20px 24px;
+}
+
+.page-input h1 {
+  margin: 0 0 24px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-sub);
+  font-size: 15px;
+}
+
+.field .control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.field .control .caret {
+  color: var(--text-sub);
+}
+
+.field .control.money {
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.field .control.money .unit {
+  color: var(--text-sub);
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  margin-top: 32px;
+  background: var(--navy);
+  border-radius: 8px;
+  color: var(--on-navy);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sub-link {
+  display: block;
+  margin-top: 16px;
+  color: var(--navy);
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+/* ===== 画面2: 送る前の確認画面（幅 1280px） ===== */
+
+.page-confirm {
+  width: 1280px;
+}
+
+.page-confirm .header {
+  padding: 16px 48px;
+}
+
+.page-confirm .office {
+  font-size: 26px;
+}
+
+.page-confirm .sample-note {
+  font-size: 18px;
+}
+
+.page-confirm .body {
+  padding: 32px 48px 48px;
+  background: var(--bg);
+}
+
+.page-confirm h1 {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.summary {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+
+.summary > span + span {
+  margin-left: 32px;
+}
+
+.summary .key {
+  margin-right: 8px;
+  color: var(--text-sub);
+  font-size: 20px;
+}
+
+.summary .total {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+table.check-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 22px;
+}
+
+.check-table th {
+  padding: 12px 8px;
+  background: var(--navy-tint);
+  border-bottom: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.check-table th.num {
+  text-align: right;
+}
+
+.check-table td {
+  height: 72px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.check-table td.nowrap {
+  white-space: nowrap;
+}
+
+.check-table td.num {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* チェック欄: 印が付いた状態は紺の地に白のチェック */
+.checkbox {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
+  background: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: 4px;
+}
+
+.checkbox::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 2px;
+  width: 8px;
+  height: 16px;
+  border: solid var(--on-navy);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* 差の印: 色だけに頼らず、文字と記号を必ず添える */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.up { background: var(--up-bg); color: var(--up); }
+.badge.down { background: var(--down-bg); color: var(--down); }
+.badge.new { background: var(--new-bg); color: var(--new); }
+.badge.same { background: var(--same-bg); color: var(--same); }
+
+.reason {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-sub);
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.actions .note {
+  margin: 0;
+  font-size: 22px;
+}
+
+.actions .send-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding: 0 32px;
+  background: var(--navy);
+  border-radius: 8px;
+  color: var(--on-navy);
+  font-size: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ===== 目次 ===== */
+
+.page-index {
+  max-width: 640px;
+  padding: 48px 24px;
+}
+
+.page-index h1 {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.page-index p,
+.page-index li {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.page-index a {
+  color: var(--navy);
+}
+
+/* 宛先と添付は長いので、決まった位置で2行に分けて表を幅に収める */
+.check-table .ln {
+  display: block;
+}

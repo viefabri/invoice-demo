@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>送る前の確認（見本の画面）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-confirm">
+  <header class="header">
+    <span class="office">サンプル事務所</span>
+    <span class="sample-note">見本の画面（架空のデータ）</span>
+  </header>
+  <main class="body">
+    <h1>送る前の確認</h1>
+    <p class="summary">
+      <span><span class="key">締め日</span>2026年12月末</span>
+      <span><span class="key">件数</span>7件</span>
+      <span><span class="key">合計</span><span class="total">356,950 円</span></span>
+    </p>
+
+    <table class="check-table">
+      <thead>
+        <tr>
+          <th>確認</th>
+          <th>取引先</th>
+          <th>宛先</th>
+          <th>添付</th>
+          <th class="num">請求額</th>
+          <th>先月との差</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="checkbox" role="img" aria-label="確認済み"></span></td>
+          <td class="nowrap">株式会社見本商事</td>
+          <td class="nowrap"><span class="ln">keiri@</span><span class="ln">mihon-shoji.example.jp</span></td>
+          <td class="nowrap"><span class="ln">請求書_202612_</span><span class="ln">見本商事.pdf</span></td>
+          <td class="num">71,500 円</td>
+          <td><span class="badge up">▲ 増</span><span class="reason">今月の追加分あり</span></td>
+        </tr>
+        <tr>
+          <td><span class="checkbox" role="img" aria-label="確認済み"></span></td>
+          <td class="nowrap">例題企画株式会社</td>
+          <td class="nowrap"><span class="ln">info@</span><span class="ln">reidai-kikaku.example.jp</span></td>
+          <td class="nowrap"><span class="ln">請求書_202612_</span><span class="ln">例題企画.pdf</span></td>
+          <td class="num">33,000 円</td>
+          <td><span class="badge same">＝ 変わらず</span></td>
+        </tr>
+        <tr>
+          <td><span class="checkbox" role="img" aria-label="確認済み"></span></td>
+          <td class="nowrap">有限会社みほん堂</td>
+          <td class="nowrap"><span class="ln">office@</span><span class="ln">mihondo.example.com</span></td>
+          <td class="nowrap"><span class="ln">請求書_202612_</span><span class="ln">みほん堂.pdf</span></td>
+          <td class="num">22,000 円</td>
+          <td><span class="badge same">＝ 変わらず</span></td>
+        </tr>
+        <tr>
+          <td><span class="checkbox" role="img" aria-label="確認済み"></span></td>
+          <td class="nowrap">合同会社サンプルワークス</td>
+          <td class="nowrap"><span class="ln">billing@</span><span class="ln">sample-works.example.com</span></td>
+          <td class="nowrap"><span class="ln">請求書_202612_</span><span class="ln">サンプルワークス.pdf</span></td>
+          <td class="num">59,950 円</td>
+          <td><span class="badge up">▲ 増</span><span class="reason">立替の実費あり</span></td>
+        </tr>
+        <tr>
+          <td><span class="checkbox" role="img" aria-label="確認済み"></span></td>
+          <td class="nowrap">株式会社テスト物産</td>
+          <td class="nowrap"><span class="ln">keiri@</span><span class="ln">test-bussan.example.jp</span></td>
+          <td class="nowrap"><span class="ln">請求書_202612_</span><span class="ln">テスト物産.pdf</span></td>
+          <td class="num">99,000 円</td>
+          <td><span class="badge down">▼ 減</span><span class="reason">今月だけの値引き</span></td>
+        </tr>
+        <tr>
+          <td><span class="checkbox" role="img" aria-label="確認済み"></span></td>
+          <td class="nowrap">サンプル商店</td>
+          <td class="nowrap"><span class="ln">tencho@</span><span class="ln">sample-shoten.example.jp</span></td>
+          <td class="nowrap"><span class="ln">請求書_202612_</span><span class="ln">サンプル商店.pdf</span></td>
+          <td class="num">27,500 円</td>
+          <td><span class="badge new">＋ 新規</span></td>
+        </tr>
+        <tr>
+          <td><span class="checkbox" role="img" aria-label="確認済み"></span></td>
+          <td class="nowrap">株式会社例示サービス</td>
+          <td class="nowrap"><span class="ln">soumu@</span><span class="ln">reiji-service.example.com</span></td>
+          <td class="nowrap"><span class="ln">請求書_202612_</span><span class="ln">例示サービス.pdf</span></td>
+          <td class="num">44,000 円</td>
+          <td><span class="badge same">＝ 変わらず</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="actions">
+      <p class="note">送信は人が押します。宛先・添付・金額を確かめたら、確認に印を付けてから送信します</p>
+      <div class="send-button">7件を送信する</div>
+    </div>
+  </main>
+</body>
+</html>
