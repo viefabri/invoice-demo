@@ -68,7 +68,7 @@ function renderList() {
             h(
               "td",
               { class: "act" },
-              h("button", { type: "button", class: "d-btn small ghost", "aria-label": `${c.name}を直す`, onclick: () => startEdit(c) }, "直す"),
+              h("button", { type: "button", class: "d-btn small ghost", "aria-label": `${c.name}を修正`, onclick: () => startEdit(c) }, "修正"),
             ),
           ),
         ),
@@ -91,8 +91,8 @@ function startEdit(c) {
   editingId = c.id;
   for (const k of FIELDS) el[k].value = k === "monthly" ? String(c.monthly) : c[k];
   for (const k of ["monthlyTax", "closing", "rounding", "start", "end"]) el[k].value = c[k];
-  $("#form-title").textContent = "取引先を直す";
-  $("#submit").textContent = "直した内容を保存する";
+  $("#form-title").textContent = "取引先を修正";
+  $("#submit").textContent = "修正した内容を保存する";
   $("#cancel").hidden = false;
   $("#done").hidden = true;
   clearErrors();
@@ -169,7 +169,7 @@ $("#form").addEventListener("submit", (ev) => {
   commit();
   renderList();
   resetForm();
-  showStatus($("#done"), adding ? `取引先を足しました: ${value.name}` : `直しました: ${value.name}`);
+  showStatus($("#done"), adding ? `取引先を足しました: ${value.name}` : `修正しました: ${value.name}`);
 });
 
 renderList();
