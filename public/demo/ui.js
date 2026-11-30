@@ -12,7 +12,7 @@ const NAV = [
   { key: "clients", href: "clients.html", label: "取引先の一覧" },
   { key: "close", href: "close.html", label: "締め日の処理", role: "仕組み" },
   { key: "confirm", href: "confirm.html", label: "送る前の確認", role: "人" },
-  { key: "export", href: "export.html", label: "書き出し" },
+  { key: "export", href: "export.html", label: "ダウンロード" },
   { key: "help", href: "help.html", label: "止まったときは" },
 ];
 
