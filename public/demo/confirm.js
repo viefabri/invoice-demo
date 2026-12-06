@@ -30,11 +30,6 @@ if (!run || run.items.length === 0) {
   render();
 }
 
-/** 長い宛先・添付に、折り返してよい位置（@ のあと・最後の _ のあと）の印を入れる。文字は途切れず、コピーしてもそのまま使える */
-function softBreak(text, at) {
-  return h("div", {}, text.slice(0, at), h("wbr"), text.slice(at));
-}
-
 function render() {
   const total = run.items.length;
   // 処理のあとに一覧が変わっていたら、古い結果のまま送らせない
@@ -71,9 +66,18 @@ function render() {
       "tr",
       {},
       h("td", { "data-label": "確認" }, box),
-      h("td", { "data-label": "取引先", class: "nw" }, i.name),
-      h("td", { "data-label": "宛先" }, softBreak(i.email, i.email.indexOf("@") + 1)),
-      h("td", { "data-label": "添付" }, softBreak(i.attachment, i.attachment.lastIndexOf("_") + 1)),
+      // 取引先の名前と宛先を1つの欄に重ねる（宛先は小さい灰色の1行＝行の高さを抑えて請求額と差を目立たせる）
+      h(
+        "td",
+        { "data-label": "取引先・宛先" },
+        h("div", {}, h("span", { class: "client" }, i.name), h("span", { class: "mail" }, i.email)),
+      ),
+      // 添付はファイル名でなく PDF の印で示す（ファイル名は印に重ねたときと、下書きの窓で見られる）
+      h(
+        "td",
+        { "data-label": "添付（請求書）" },
+        h("span", { class: "pdf", title: i.attachment, "aria-label": `請求書の PDF（${i.attachment}）`, role: "img" }, "PDF"),
+      ),
       h("td", { "data-label": "請求額", class: "amount" }, `${num(i.total)} 円`),
       h(
         "td",
@@ -122,9 +126,8 @@ function render() {
           "tr",
           {},
           h("th", {}, "確認"),
-          h("th", {}, "取引先"),
-          h("th", {}, "宛先"),
-          h("th", {}, "添付"),
+          h("th", {}, "取引先・宛先"),
+          h("th", {}, "添付（請求書）"),
           h("th", { class: "num" }, "請求額"),
           h("th", {}, "先月との差"),
           h("th", {}, "見る"),
