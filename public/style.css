@@ -247,6 +247,33 @@ table.check-table {
   white-space: nowrap;
 }
 
+/* 取引先の名前と宛先を1つの欄に重ねる（宛先は小さい灰色の1行＝行の高さを抑えて請求額と差を目立たせる） */
+.check-table .client {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.check-table .mail {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-sub);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* 添付はファイル名でなく PDF の印で示す */
+.pdf {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text-sub);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 /* チェック欄: 印が付いた状態は紺の地に白のチェック */
 .checkbox {
   position: relative;
